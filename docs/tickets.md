@@ -13,6 +13,11 @@ Lo que todavía no está decidido (pregúntalo o decídelo, y déjalo escrito):
 - ¿El envío gratis desde Bs 150 se calcula con el subtotal **antes** o **después** de la yapa?
 - ¿Se pueden juntar sabores distintos para completar una docena?
 
+**Decisiones tomadas** (cubiertas por tests en `src/domain/pedido.test.ts`):
+- El envío gratis se calcula **después** de la yapa: se compara con lo que el cliente paga en productos (subtotal − yapa). La yapa es un regalo y no debe dar además envío gratis.
+- **No** se juntan sabores distintos: 6 de pollo + 6 de carne no tienen yapa. Si un mismo sabor viene en varias líneas del pedido, sus cantidades sí se suman.
+- El resumen muestra `subtotalCentavos` (bruto), `descuentoYapaCentavos`, `envioCentavos` y `totalCentavos` = subtotal − yapa + envío.
+
 ## TICKET-05 · El cliente escribió la zona en minúsculas (reto extra)
 
 Un cliente escribió «sopocachi» y el sistema respondió «No hacemos envíos a la zona: sopocachi». También falla si la zona trae espacios al final, como «Sopocachi ».
